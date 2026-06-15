@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="midnight" data-accent="cyberpunk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MovieQuest - Discover Movies & TV Shows</title>
+    <meta name="description" content="A premium, glassmorphic movie search and discovery platform. Track your watchlist, explore details, and customize your experience.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Ambient Gradients -->
+    <div class="ambient-glow bg-glow-1"></div>
+    <div class="ambient-glow bg-glow-2"></div>
+
+    <!-- Main Navigation Header -->
+    <header class="navbar-wrapper">
+        <div class="navbar container">
+            <div class="nav-logo" id="navLogo">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="logo-icon">
+                    <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+                    <line x1="7" y1="2" x2="7" y2="22"></line>
+                    <line x1="17" y1="2" x2="17" y2="22"></line>
+                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                    <line x1="2" y1="7" x2="7" y2="7"></line>
+                    <line x1="2" y1="17" x2="7" y2="17"></line>
+                    <line x1="17" y1="17" x2="22" y2="17"></line>
+                    <line x1="17" y1="7" x2="22" y2="7"></line>
+                </svg>
+                <span class="logo-text">Movie<span>Quest</span></span>
+            </div>
+
+            <!-- Tab Navigation -->
+            <nav class="nav-links">
+                <button class="nav-btn active" id="btnExplore" data-tab="explore">
+                    Explore
+                </button>
+                <button class="nav-btn" id="btnWatchlist" data-tab="watchlist">
+                    Watchlist
+                    <span class="badge" id="watchlistCount">0</span>
+                </button>
+            </nav>
+
+            <!-- Settings & Theme Buttons -->
+            <div class="nav-actions">
+                <button class="action-circle-btn" id="btnSettings" title="Settings">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-container container">
+        
+        <!-- Explore Screen -->
+        <section class="screen-view active" id="viewExplore">
+            
+            <!-- Hero Search Section -->
+            <section class="hero-section">
+                <div class="hero-content">
+                    <h1>Explore the Cinematic Universe</h1>
+                    <p>Discover thousands of movies and TV shows, check their ratings, cast, details, and keep track of what you want to watch next.</p>
+                </div>
+                
+                <div class="search-outer-container">
+                    <div class="search-bar-wrapper">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <input type="text" id="searchInput" placeholder="Search for movies, TV series, actors..." autocomplete="off">
+                        <button class="clear-btn hidden" id="searchClearBtn" title="Clear Search">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                            </svg>
+                        </button>
+                        <!-- Suggestions Dropdown -->
+                        <div class="suggestions-box hidden" id="suggestionsBox"></div>
+                    </div>
+                    
+                    <button class="btn btn-secondary glow-effect" id="btnSurpriseMe">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="btn-icon animate-pulse">
+                            <polyline points="23 4 23 10 17 10"></polyline>
+                            <polyline points="1 20 1 14 7 14"></polyline>
+                            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                        </svg>
+                        Surprise Me!
+                    </button>
+                </div>
+                <div class="search-meta">
+                    <span class="meta-tag">Source: <strong id="currentSourceBadge">TVmaze Free API</strong></span>
+                    <span class="meta-tag hidden" id="searchResultsCount">Found 0 results</span>
+                </div>
+            </section>
+
+            <!-- Filters Section -->
+            <section class="filters-section">
+                <!-- Media Type Tabs -->
+                <div class="filter-group">
+                    <span class="filter-label">Type</span>
+                    <div class="segmented-control">
+                        <button class="segment active" data-type="all">All</button>
+                        <button class="segment" data-type="movie">Movies</button>
+                        <button class="segment" data-type="show">TV Shows</button>
+                    </div>
+                </div>
+
+                <!-- Sort Control -->
+                <div class="filter-group select-group">
+                    <span class="filter-label">Sort By</span>
+                    <div class="custom-select-wrapper">
+                        <select id="sortBySelect">
+                            <option value="popularity">Popularity (High-Low)</option>
+                            <option value="rating">Rating (High-Low)</option>
+                            <option value="newest">Release Date (Newest)</option>
+                            <option value="oldest">Release Date (Oldest)</option>
+                            <option value="alphabetical">Title (A-Z)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Genre Chips -->
+                <div class="filter-group genres-group">
+                    <span class="filter-label">Genres</span>
+                    <div class="genres-container" id="genresContainer">
+                        <!-- Genres will be dynamically injected here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Movie Grid View -->
+            <section class="grid-section">
+                <div class="movie-grid" id="movieGrid">
+                    <!-- Cards or skeleton loaders will be injected here -->
+                </div>
+            </section>
+            
+        </section>
+        
+        <!-- Watchlist Screen -->
+        <section class="screen-view" id="viewWatchlist">
+            <div class="watchlist-header">
+                <h2>My Personal Watchlist</h2>
+                <p>Keep track of the movies and shows you plan to watch. Stored securely in your browser.</p>
+                <div class="watchlist-stats">
+                    <span class="stat-badge"><strong id="watchlistCountDetail">0</strong> Titles Saved</span>
+                </div>
+            </div>
+            
+            <div class="movie-grid" id="watchlistGrid">
+                <!-- Watchlist items will be rendered here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal: Movie Details (Glassmorphic Overlay) -->
+    <div class="modal-overlay" id="detailsModal">
+        <div class="modal-card details-modal-card">
+            <button class="modal-close-btn" id="closeDetailsModalBtn" aria-label="Close details">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            
+            <!-- Modal Body -->
+            <div class="modal-scroll-container">
+                <div class="details-banner" id="modalBanner">
+                    <div class="details-banner-overlay"></div>
+                </div>
+                
+                <div class="details-content-wrapper">
+                    <!-- Left: Poster Column -->
+                    <div class="details-poster-col">
+                        <div class="details-poster-wrapper">
+                            <img src="" alt="" id="modalPoster" class="details-poster">
+                        </div>
+                    </div>
+                    
+                    <!-- Right: Info Column -->
+                    <div class="details-info-col">
+                        <div class="modal-category" id="modalTypeBadge">TV SHOW</div>
+                        <h2 class="modal-title" id="modalTitle">Inception</h2>
+                        
+                        <div class="modal-meta-row">
+                            <span class="modal-meta-item item-rating">
+                                <svg class="star-icon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" stroke="currentColor" stroke-width="2">
+                                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                                </svg>
+                                <span id="modalRating">8.8</span>
+                            </span>
+                            <span class="modal-meta-divider">|</span>
+                            <span class="modal-meta-item" id="modalYear">2010</span>
+                            <span class="modal-meta-divider">|</span>
+                            <span class="modal-meta-item" id="modalRuntime">148 mins</span>
+                            <span class="modal-meta-divider">|</span>
+                            <span class="modal-meta-item" id="modalLanguage">English</span>
+                        </div>
+                        
+                        <div class="genres-list" id="modalGenres">
+                            <!-- Injected genre badges -->
+                        </div>
+                        
+                        <!-- Action Row -->
+                        <div class="modal-actions-row">
+                            <button class="btn btn-primary glow-effect" id="btnModalWatchlist">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="btn-icon inline-bookmark-icon">
+                                    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                                </svg>
+                                <span id="btnModalWatchlistText">Add to Watchlist</span>
+                            </button>
+                            <button class="btn btn-secondary" id="btnModalShare">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="btn-icon">
+                                    <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+                                    <polyline points="16 6 12 2 8 6"></polyline>
+                                    <line x1="12" y1="2" x2="12" y2="15"></line>
+                                </svg>
+                                Share
+                            </button>
+                        </div>
+
+                        <!-- Summary Block -->
+                        <div class="details-section">
+                            <h3>Overview</h3>
+                            <p id="modalOverview" class="overview-text"></p>
+                        </div>
+                        
+                        <!-- Meta grid -->
+                        <div class="details-meta-grid">
+                            <div class="meta-grid-item">
+                                <span class="meta-grid-label">Status</span>
+                                <span class="meta-grid-value" id="modalStatus">-</span>
+                            </div>
+                            <div class="meta-grid-item">
+                                <span class="meta-grid-label">Premiered</span>
+                                <span class="meta-grid-value" id="modalPremiered">-</span>
+                            </div>
+                            <div class="meta-grid-item">
+                                <span class="meta-grid-label">Network / Company</span>
+                                <span class="meta-grid-value" id="modalNetwork">-</span>
+                            </div>
+                        </div>
+
+                        <!-- Cast block -->
+                        <div class="details-section" id="modalCastSection">
+                            <h3>Cast Members</h3>
+                            <div class="cast-grid" id="modalCastGrid">
+                                <!-- Cast members injected here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Settings (API & Themes) -->
+    <div class="modal-overlay" id="settingsModal">
+        <div class="modal-card settings-modal-card">
+            <header class="modal-header">
+                <h2>Preferences & Configuration</h2>
+                <button class="modal-close-btn" id="closeSettingsModalBtn" aria-label="Close settings">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </header>
+            
+            <div class="modal-scroll-container pad-settings">
+                <!-- Section 1: Themes -->
+                <div class="settings-section">
+                    <h3>Accent Color</h3>
+                    <p class="settings-desc">Choose a neon ambient color accent to light up the application.</p>
+                    
+                    <div class="accent-picker">
+                        <button class="accent-option active" data-accent="cyberpunk" style="--accent-color: #ff007f;" title="Cyberpunk Neon">
+                            <span class="color-dot"></span>
+                            Cyberpunk
+                        </button>
+                        <button class="accent-option" data-accent="emerald" style="--accent-color: #10b981;" title="Emerald Forest">
+                            <span class="color-dot"></span>
+                            Emerald
+                        </button>
+                        <button class="accent-option" data-accent="electric" style="--accent-color: #06b6d4;" title="Electric Blue">
+                            <span class="color-dot"></span>
+                            Electric
+                        </button>
+                        <button class="accent-option" data-accent="rosegold" style="--accent-color: #f43f5e;" title="Rose Gold">
+                            <span class="color-dot"></span>
+                            Rose Gold
+                        </button>
+                        <button class="accent-option" data-accent="amber" style="--accent-color: #f59e0b;" title="Amber Glow">
+                            <span class="color-dot"></span>
+                            Amber
+                        </button>
+                    </div>
+                </div>
+                
+                <hr class="settings-divider">
+
+                <!-- Section 2: API Config -->
+                <div class="settings-section">
+                    <h3>Movie Database API</h3>
+                    <p class="settings-desc">By default, we fetch metadata from TVmaze (no key required). For full movie integration, provide your own TMDb or OMDb API key.</p>
+                    
+                    <div class="api-selector-group">
+                        <label class="form-radio-label">
+                            <input type="radio" name="apiMode" value="tvmaze" checked>
+                            <div class="radio-custom-card">
+                                <strong>TVmaze API</strong>
+                                <span>Free, No Key, Live TV & Series Search</span>
+                            </div>
+                        </label>
+                        
+                        <label class="form-radio-label">
+                            <input type="radio" name="apiMode" value="tmdb">
+                            <div class="radio-custom-card">
+                                <strong>TMDb API (Recommended)</strong>
+                                <span>Rich Movie Info, Requires Free Key</span>
+                            </div>
+                        </label>
+                        
+                        <label class="form-radio-label">
+                            <input type="radio" name="apiMode" value="omdb">
+                            <div class="radio-custom-card">
+                                <strong>OMDb API</strong>
+                                <span>IMDb Ratings & Data, Requires Key</span>
+                            </div>
+                        </label>
+                    </div>
+
+                    <!-- API Key Inputs -->
+                    <div class="api-key-input-container hidden" id="tmdbKeyWrapper">
+                        <label for="tmdbApiKey" class="input-label">TMDb API Key (v3)</label>
+                        <div class="api-input-row">
+                            <input type="password" id="tmdbApiKey" placeholder="Enter TMDb api_key..." class="form-input">
+                            <button class="btn btn-secondary btn-sm" id="btnTestTmdb">Test & Save</button>
+                        </div>
+                        <span class="helper-text">Get a free key by registering at <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">themoviedb.org</a>.</span>
+                    </div>
+
+                    <div class="api-key-input-container hidden" id="omdbKeyWrapper">
+                        <label for="omdbApiKey" class="input-label">OMDb API Key</label>
+                        <div class="api-input-row">
+                            <input type="password" id="omdbApiKey" placeholder="Enter OMDb apikey..." class="form-input">
+                            <button class="btn btn-secondary btn-sm" id="btnTestOmdb">Test & Save</button>
+                        </div>
+                        <span class="helper-text">Get a free key (1k requests/day) at <a href="http://www.omdbapi.com/apikey.aspx" target="_blank" rel="noopener">omdbapi.com</a>.</span>
+                    </div>
+                    
+                    <div class="api-status-banner hidden" id="apiStatusBanner">
+                        <span class="status-indicator"></span>
+                        <span class="status-msg">Testing connection...</span>
+                    </div>
+                </div>
+                
+                <hr class="settings-divider">
+                
+                <!-- Reset watchlists / options -->
+                <div class="settings-section">
+                    <h3>Data Management</h3>
+                    <p class="settings-desc">Clear locally stored preferences, search histories, and watchlists.</p>
+                    <button class="btn btn-danger" id="btnClearAllData">Clear Cache & Watchlist</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
